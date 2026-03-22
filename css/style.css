@@ -1,0 +1,279 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+.grid_1-1 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+img {
+  max-width: 100%;
+}
+.img_os,
+.img_of {
+  width: 100%; /* fylder kortets bredde */
+  height: 220px;
+  object-fit: cover;
+  border-radius: 43px;
+  display: block;
+}
+.cta_udforsk-tøjet {
+  color: rgb(242, 236, 216);
+  background: linear-gradient(to right, #3f7fb3, #7ba3bf, #3f7fb3);
+  display: block;
+  text-align: center;
+  border-radius: 5px;
+  margin: 5em;
+  border: 5px solid rgb(63, 127, 179);
+  padding: 10px 16px; /* top/bund højre/venstre */
+  text-decoration: none;
+  font-size: larger;
+}
+.cta_udforsk-tøjet:hover {
+  background: #7ba3bf;
+}
+.cta_vector {
+  display: grid;
+}
+.cta_vector > * {
+  grid-area: 1/1;
+}
+.cta_udforsk-tøjet,
+.cta_vector {
+  place-self: end;
+  justify-self: center;
+  margin-bottom: 1rem;
+  font-family: "Dm Sans", sans-serif;
+}
+.cta_hjælp,
+.cta_overforbrug {
+  margin-top: 3em;
+  color: rgb(115, 98, 77);
+  text-shadow: 2px 5px 5px rgb(115, 98, 77, 0.5);
+  font-size: x-large;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  font-family: "Libre Baskerville", serif;
+}
+
+.cta2 {
+  padding-left: 20px;
+}
+.menu li a:hover {
+  background-color: #73624d;
+  color: #f2eddc;
+  border-radius: 10px;
+}
+/* burger ikon */
+.menu-icon {
+  display: block;
+  width: 30px;
+  cursor: pointer;
+  padding: 15px;
+}
+
+.menu-icon span {
+  display: block;
+  height: 3px;
+  background: #73624d;
+  margin: 6px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+.menu-icon span:nth-child(1) {
+  width: 30px; /* øverste streg */
+  height: 3px;
+  background: #73624d;
+  margin: 6px 0;
+  display: block;
+}
+
+.menu-icon span:nth-child(2) {
+  width: 25px; /* midterste streg kortere */
+  height: 3px;
+  background: #73624d;
+  margin: 6px 0;
+  display: block;
+}
+
+.menu-icon span:nth-child(3) {
+  width: 30px; /* nederste streg længere */
+  height: 3px;
+  background: #73624d;
+  margin: 6px 0;
+  display: block;
+}
+/* Header beholder */
+.header {
+  position: relative; /* vigtig for absolute logo */
+  height: 60px; /* juster efter behov */
+  display: flex;
+  align-items: center;
+}
+
+/* Logo centreret */
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001; /* sørger for at logo ligger ovenpå alt */
+}
+
+.logo img {
+  height: 80px; /* juster efter behov */
+  width: auto;
+  display: block;
+}
+/* menu */
+.menu {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 0; /* eller right: 0 hvis du vil */
+  background: #f2eddc;
+  border-radius: 8px;
+  z-index: 1002; /* højere end logo */
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: #73624d;
+}
+#menu-toggle {
+  display: none; /* skjul checkbox */
+  appearance: none; /* fjern standard browser-stil */
+  visibility: hidden; /* sikrer, den ikke vises */
+}
+/* når checkbox er checked */
+#menu-toggle:checked + .menu-icon + .menu {
+  display: block;
+}
+
+/* lille animation på burgeren */
+#menu-toggle:checked + .menu-icon span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+#menu-toggle:checked + .menu-icon span:nth-child(2) {
+  opacity: 0;
+}
+
+#menu-toggle:checked + .menu-icon span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+/* desktop */
+@media (min-width: 768px) {
+  .header {
+    position: relative;
+    height: 100px;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: flex-end;
+    width: 100vw; /* fylder hele skærmbredden */
+    position: absolute; /* starter øverst */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 20px 70px; /* evt kun sider, så baggrund fylder op til toppen */
+    background: linear-gradient(to bottom, #f2eddc, #73624d);
+  }
+
+  .logo {
+    position: absolute;
+    left: 20px; /* venstre kant */
+    top: 0;
+    transform: none;
+    z-index: 1001;
+  }
+
+  .logo img {
+    height: 100px;
+    width: auto;
+    display: block;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 70px;
+    flex-direction: row-reverse;
+  }
+
+  .menu a {
+    border: none;
+  }
+
+  .menu-icon {
+    display: none;
+  }
+
+  .header {
+    position: relative; /* så logo kan være absolut */
+    height: 100px; /* juster efter behov */
+  }
+  .menu {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    position: relative;
+    z-index: 1000;
+    padding: 20px 70px;
+    background: linear-gradient(to bottom, #f2eddc, #73624d);
+  }
+  .logo {
+    position: absolute;
+    left: 4%; /* centrer horisontalt */
+    top: 0; /* ligger ovenpå nav */
+    transform: translateX(-50%);
+    z-index: 1001; /* højere end nav */
+  }
+  .logo img {
+    height: 100px; /* evt større på desktop */
+    width: auto;
+    display: block;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 70px;
+  }
+
+  .menu a {
+    border: none;
+  }
+
+  .menu-icon {
+    display: none;
+  }
+  .cta2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 5em;
+  }
+  .grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .grid_of,
+  .grid_lp,
+  .grid_os {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .img_os {
+    width: 100%; /* fylder kortets bredde */
+    height: 370px;
+    object-fit: cover;
+    border-radius: 43px;
+  }
+}
